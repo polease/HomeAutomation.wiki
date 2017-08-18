@@ -1,0 +1,43 @@
+# My First Home Automation Project
+My Daughter is 16 month old, we live in California with nice weather, we don't like air condition too much. One of the challenge we have is how to maintain a comfort temperature for her room. One day I thought, why don't I do a little experiment to do home automation via my little Raspberry PI to turn on and off the fan and heater.
+
+> You may wondering why don't you use air condition, so this project just for my little experiment and we like fresh air :)
+
+## Hardware
+I already have a raw Raspberry Pi 3, i need a couple of sensors. 
+1. **Temperature Sensor** to detect room temperature
+2. **Smart Plug** to switch on and off fan and heater
+3. **IR LED/Transmitter** to turn on my Dyson Cooler fan via IR remote control
+
+For sensors, I am really happy with my Temperature Sensor from [SunFounder 37 Modules Sensor KitSensor](https://www.amazon.com/gp/product/B014PF05ZA/ref=oh_aui_detailpage_o07_s00?ie=UTF8&psc=1), it's much better(every sensor board has clear sensor name, with clear light indication and wiring label) than the [Quimat](https://www.amazon.com/gp/product/B06ZZ39PGF/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1) one i bought later for IR LED. I got two [TPLink HS110 Smart Plug](https://www.amazon.com/TP-Link-Monitoring-Required-Anywhere-HS110/dp/B0178IC5ZY). Later on, I found this great site <https://www.adafruit.com> as well for hardware purchase.
+
+## Software
+Raspberry you have multiple choices to run the application, seems like Python and NodeJs is pretty popular. I decide to experiment with NodeJs.
+
+## Get Started
+### Step 1 : Boot up and connect Raspberry Pi
+Turns out raspberry pi have a nice desktop interface after i connect it to my TV via HDMI.  With a keyboard and mouse, i can easily find out the IP address of Pi, so i can move on with my Remote Desktop Manager, Or you can use Putty [Connect with Pi](https://www.raspberrypi.org/documentation/remote-access/ssh/)
+
+### Step 2 : Update NodeJS
+The NodeJS on board with Raspberry Pi is really really old, and it also doesn't even have npm. So i reference [DaveJ's article](http://thisdavej.com/beginners-guide-to-installing-node-js-on-a-raspberry-pi/) to upgrade the node.
+
+```Bash
+curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+sudo apt install nodejs
+```
+
+### Step 3 : Temperature Sensor (DS18B20) Installation
+First of all, with all the Pins on the board, how should I wire them up. The SunFounder kit come with an GPIO board extension make my life much either, on the board it has all the pin indicator. 
+![ds18b20](https://www.sunfounder.com/media/wysiwyg/swatches/sensor_kit_v2_0_for_b_plus/lesson-26-ds18b20-temperature-sensor/ds18b202.png)
+Seems like there a protocol called One Wire protocol need to be enabled. There are several good article out there can help you, i follow this article.
+
+```Bash
+sudo nano /boot/config.txt 
+```
+In the file, add following line, please add **gpiopin=4** (4 is the pin i used) there, many of article did not mention that, it would not work for me if i did not add that
+```Bash
+dtoverlay=w1-gpio,gpiopin=4
+```
+```Bash
+Sudo reboot
+```
