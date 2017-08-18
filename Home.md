@@ -27,8 +27,11 @@ sudo apt install nodejs
 ```
 
 ### Step 3 : Temperature Sensor (DS18B20) Installation
+#### 3.1 Wire-up my wires for DS18B20
 First of all, with all the Pins on the board, how should I wire them up. The SunFounder kit come with an GPIO board extension make my life much either, on the board it has all the pin indicator. 
 ![ds18b20](https://www.sunfounder.com/media/wysiwyg/swatches/sensor_kit_v2_0_for_b_plus/lesson-26-ds18b20-temperature-sensor/ds18b202.png)
+
+#### 3.2 Driver installation
 Seems like there a protocol called One Wire protocol need to be enabled. There are several good article out there can help you, i follow this article.
 
 ```Bash
@@ -51,9 +54,12 @@ ls
 ```
 It turns out that each device has it's own folder, and they are writing temperature information into a file like thing. 
 
+#### 3.3 Fire up via NodeJs
 Great, so i can read temperature now via shell, but i need to read from my Node program, there must be someone doing this. I searched on npm, and found npm package [ds18b20](https://www.npmjs.com/package/ds18b20), [github code](https://github.com/chamerling/ds18b20) fit my purpose perfectly. Following is my Temeperature Reader js file.
 ```Javascript
 var ds18b20 = require('ds18b20');
 ds18b20.sensors(function(err, ids) {console.log(ids);});
-ds18b20.temperature('28-0516a10f60ff', function(err, value) {console.log('Current temperature is', value*9/5+32);});
+ds18b20.temperature('28-0516a10f60ff', function(err, value) {
+  console.log('Current temperature is', value*9/5+32);}
+);
 ```
