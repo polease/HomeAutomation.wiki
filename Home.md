@@ -34,10 +34,18 @@ Seems like there a protocol called One Wire protocol need to be enabled. There a
 ```Bash
 sudo nano /boot/config.txt 
 ```
-In the file, add following line, please add **gpiopin=4** (4 is the pin i used) there, many of article did not mention that, it would not work for me if i did not add that
+In the file, add following line, please add **gpiopin=4** (4 is the pin i used) there ( I found the solution article here in [stackexchange](https://raspberrypi.stackexchange.com/questions/28825/ds18b20-temperature-sensor-not-found)), many of article did not mention that, it would not work for me if i did not add that.
 ```Bash
 dtoverlay=w1-gpio,gpiopin=4
 ```
 ```Bash
 Sudo reboot
+```
+Now turn on the driver, and you should be able to see your temperature sensor device
+```Bash
+sudo modprobe wire
+sudo modprobe w1-gpio
+sudo modprobe w1-therm
+cd /sys/bus/w1/devices
+ls
 ```
