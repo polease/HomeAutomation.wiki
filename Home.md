@@ -34,7 +34,7 @@ First of all, with all the Pins on the board, how should I wire them up. The Sun
 #### 3.2 Driver installation
 Seems like there a protocol called One Wire protocol need to be enabled. There are several good article out there can help you, i follow this article.
 
-```Bash
+```command
 sudo nano /boot/config.txt 
 ```
 In the file, add following line, please add **gpiopin=4** (4 is the pin i used) there ( I found the solution article here in [stackexchange](https://raspberrypi.stackexchange.com/questions/28825/ds18b20-temperature-sensor-not-found)), many of article did not mention that, it would not work for me if i did not add that.
@@ -63,3 +63,6 @@ ds18b20.temperature('28-0516a10f60ff', function(err, value) {
   console.log('Current temperature is', value*9/5+32);}
 );
 ```
+
+### 4. Smart Plug Installation
+
