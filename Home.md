@@ -41,11 +41,19 @@ dtoverlay=w1-gpio,gpiopin=4
 ```Bash
 Sudo reboot
 ```
-Now turn on the driver, and you should be able to see your temperature sensor device
+Now turn on the driver, and you should be able to see your temperature sensor device.
 ```Bash
 sudo modprobe wire
 sudo modprobe w1-gpio
 sudo modprobe w1-therm
 cd /sys/bus/w1/devices
 ls
+```
+It turns out that each device has it's own folder, and they are writing temperature information into a file like thing. 
+
+Great, so i can read temperature now via shell, but i need to read from my Node program, there must be someone doing this. I searched on npm, and found npm package [ds18b20](https://www.npmjs.com/package/ds18b20), [github code](https://github.com/chamerling/ds18b20) fit my purpose perfectly. Following is my Temeperature Reader js file.
+```Javascript
+var ds18b20 = require('ds18b20');
+ds18b20.sensors(function(err, ids) {console.log(ids);});
+ds18b20.temperature('28-0516a10f60ff', function(err, value) {console.log('Current temperature is', value*9/5+32);});
 ```
