@@ -81,4 +81,16 @@ fanPlug.setPowerState(false).then(console.log);
 fanPlug.setPowerState(false).then(console.log);
 ```
 ### Step 5. IR(Infra Remote) Control my Dyson Cool Fan
+When I started, I have no idea how IR works, so I would like to understand a little by reading the IR sensor input. The Sunfounder kit includes a IR Sensor and Universal Remote Control. 
 
+#### 5.1 Wiring of IR Receiver
+I follow Sunfounder's manual on the wiring as below, use GPIO 17 for Signal. The good part of any sensor from Sunfounder is that it has indicator LED light for both power and signal, which is pretty helpful for a new starter like me.
+![IR Receiver](https://www.sunfounder.com/media/wysiwyg/swatches/sensor_kit_v2_0_for_b_plus/lesson-9-ir-receiver-module/grgfrgdf.png)
+
+#### 5.2 Set up Driver for IR Receiver via LIRC
+I followed this article in [ozzmaker](http://ozzmaker.com/how-to-control-the-gpio-on-a-raspberry-pi-with-an-ir-remote/) to set up the driver, and testing my sensor.
+
+Turns out, there is a pretty standard library called Linux Infra Remote Control (LIRC) to driver the sensor. First to install the LIRC library.
+```shell
+sudo apt-get install lirc liblircclient-dev
+```
