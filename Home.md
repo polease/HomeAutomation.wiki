@@ -189,12 +189,12 @@ Alexbrain (the person who wrote the article above), he also published a NodeJS m
 lirc_node = require('lirc_node');
 lirc_node.init();
 lirc_node.irsend.send_once("fanremote", "KEY_POWER", function() {
-							  console.log("Sent Fan power command!");
+  console.log("Sent Fan power command!");
 
-								lirc_node.irsend.send_once("fanremote", "KEY_SHUFFLE", function() {
-								  console.log("Sent Fan shuffle command!");
-								});
-							});
+  lirc_node.irsend.send_once("fanremote", "KEY_SHUFFLE", function() {
+    console.log("Sent Fan shuffle command!");
+  });
+});
 ```
 When i run the javascript, it not only turn on the fan, also it shuffle the fan's head, simple and great. Thanks Alex.
 
