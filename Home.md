@@ -132,3 +132,34 @@ LIRCD_CONF=""
 LIRCMD_CONF=""
 ```
 Reboot
+Run this to quick test
+```Bash
+sudo /etc/init.d/lirc stop
+pi@raspberrypi ~ $ mode2 -d /dev/lirc0
+```
+Quick test, when you press any button via your universal remote, you should see result print on your console, woohoo!
+
+#### 5.3 Setup IR LED (sometimes called IR Transmitter)
+Now I can read IR signal, the next step is to send IR signal. 
+
+The question comes, how to understand what kind of encoding of the IR signal is used by Dyson Cool Fan remote control? I was thinking this is hard, i did some research from Dyson company site, but nothing mentioned about the detail of Fan Remote Control. However, when i keep reading the same article in [ozzmaker](http://ozzmaker.com/how-to-control-the-gpio-on-a-raspberry-pi-with-an-ir-remote/), it turns out that LIRC package came with an out of box IR signal recorder called **irrecord** which is awesome. 
+
+You use below command to record the signal from any of IR remote control.
+```bash
+irrecord -d /dev/lirc0 ~/lircd.conf
+```
+There are list of predefined name key to config, you can use below command to understand the list of Key can be named.
+```bash
+irrecord --list-namespace
+```
+Now what you need to do is to copy the KEY signal definition file (lircd.conf) to the system folder, and restart LIRC service
+```bash
+sudo cp lircd.conf /etc/lirc/lircd.conf
+sudo /etc/init.d/lirc restart
+```
+After that, you can turn on IR Watch console app, when I press the key from my Dyson remote control, I can see the KEYs I just pressed from the console, amazing!
+```bash
+irw
+```
+
+
