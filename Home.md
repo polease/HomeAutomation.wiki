@@ -181,5 +181,47 @@ irsend LIST fanremote ""
 irsend SEND_ONCE fanremote KEY_POWER
 ```
 
+#### Step 5.5 Control Fan via NodeJS IR module
+Alexbrain (the person who wrote the article above), he also published a NodeJS module called [lirc_node](https://github.com/alexbain/lirc_node) which fit my needs perfectly. Here is code I quickly leveraged.
 
+```javascript
+// Init IR remote control
+lirc_node = require('lirc_node');
+lirc_node.init();
+lirc_node.irsend.send_once("fanremote", "KEY_POWER", function() {
+							  console.log("Sent Fan power command!");
 
+								lirc_node.irsend.send_once("fanremote", "KEY_SHUFFLE", function() {
+								  console.log("Sent Fan shuffle command!");
+								});
+							});
+```
+When i run the javascript, it not only turn on the fan, also it shuffle the fan's head, simple and great. Thanks Alex.
+
+### Step 6. Run my automation as a service when system start
+I would need my temperature automation start when system start and keep running. I followed this great article about different option of start service on [Execute Script from Stackexchange](https://raspberrypi.stackexchange.com/questions/8734/execute-script-on-start-up).
+
+Create my shell script foreverStartup.sh under /Documents/Automaz/ with below content
+```bash
+sleep 8
+cd /home/pi/Documents/Automaz
+node room2.js >>/home/pi/Documents/Automaz/Log/output.log 2>>/home/pi/Documents/Automaz/Log/error.log
+```
+Change my script to executeable
+```bash
+sudo chmod 755 /home/pi/Documents/Automaz/foreverStartup.sh
+```
+Open .config/lxsession/LXDE-pi/autostart and add my line to system automatically start into LXDE
+```bash
+@./Documents/Automaz/foreverStartup.sh
+```
+Now, when i reboot, I can see the output.log file's content is increasing, also you can tell by following command.
+```bash
+ps -ef | grep node
+```
+Cool, we have my script run forever!
+
+## Summary
+Now, I have every technical piece done, i just need to write my simple program on detecting the temperature range and send command to turn on and off the heater and fan. 
+
+You can find all the integrated code in room2.js file.
