@@ -64,5 +64,21 @@ ds18b20.temperature('28-0516a10f60ff', function(err, value) {
 );
 ```
 
-### 4. Smart Plug Installation
+### Step 4. Smart Plug Installation
+#### 4.1 Installing HS100
+First step is connecting TPLink HS100 to my home wifi network, I downloaded the Kasa app from App Store. By following the instruction on the app, i was able to control the plug on/off with the Kasa app.
+
+#### 4.2 Control Wifi Smart Plug TPLink HS100 via NodeJS
+Next step is how to control the smart plug via NodeJS. In the beginning, i am a little disapointed that TPLink does not open their API, but after did some research, there are various people reverse engineering on the protocol of HS100, and even better, there is one person have built [HS100-api](https://github.com/plasticrake/hs100-api) NodeJS package. So with that, I quickly have my NodeJs code controlling the smart plug.
+```Javascript
+// Init Smart Power Plug
+const Hs100Api = require('hs100-api');
+const client = new Hs100Api.Client();
+const fanPlug = client.getPlug({host: '192.168.31.105'});
+const heaterPlug = client.getPlug({host: '192.168.31.19'});
+// Init plug to off by default
+fanPlug.setPowerState(false).then(console.log);
+fanPlug.setPowerState(false).then(console.log);
+```
+### Step 5. IR(Infra Remote) Control my Dyson Cool Fan
 
