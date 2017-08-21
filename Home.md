@@ -139,8 +139,22 @@ pi@raspberrypi ~ $ mode2 -d /dev/lirc0
 ```
 Quick test, when you press any button via your universal remote, you should see result print on your console, woohoo!
 
-#### 5.3 Setup IR LED (sometimes called IR Transmitter)
+#### 5.3 Wiring up IR LED (sometimes called IR Transmitter)
 Now I can read IR signal, the next step is to send IR signal. 
+
+Since the Sunfounder kit does not come with the IR LED, i have to buy another one(I decide to buy another kit). I bought the [Quimat](https://www.amazon.com/gp/product/B06ZZ39PGF/ref=oh_aui_detailpage_o01_s00?ie=UTF8&psc=1), i almost returned the kit, but at the end i make it work. The Quimat kit is no way near friendly as Sunfounder one, no signal/power light, no even sensor name on the sensor board, i have to guess based on the shape of the sensor. 
+
+Finally, i got it work with wiring of GPIO 27 (again, there is no light i can tell until i did the next step)
+
+#### 5.4 Drive IR LED (sometimes called IR Transmitter)
+I followed another great article by [Alaxba](http://alexba.in/blog/2013/01/06/setting-up-lirc-on-the-raspberrypi/) to set up the driver. Here is the high level steps.
+
+Modify the /etc/modules file <code>using sudo nano /etc/modules</code>
+```bash
+i2c-dev
+lirc_dev
+lirc_rpi gpio_in_pin=17 gpio_out_pin=27
+```
 
 The question comes, how to understand what kind of encoding of the IR signal is used by Dyson Cool Fan remote control? I was thinking this is hard, i did some research from Dyson company site, but nothing mentioned about the detail of Fan Remote Control. However, when i keep reading the same article in [ozzmaker](http://ozzmaker.com/how-to-control-the-gpio-on-a-raspberry-pi-with-an-ir-remote/), it turns out that LIRC package came with an out of box IR signal recorder called **irrecord** which is awesome. 
 
@@ -152,14 +166,20 @@ There are list of predefined name key to config, you can use below command to un
 ```bash
 irrecord --list-namespace
 ```
-Now what you need to do is to copy the KEY signal definition file (lircd.conf) to the system folder, and restart LIRC service
+I opened the config file and change the remote name to **fanremote** to differentiate. Now what you need to do is to copy the KEY signal definition file (lircd.conf) to the system folder, and restart LIRC service.
 ```bash
 sudo cp lircd.conf /etc/lirc/lircd.conf
 sudo /etc/init.d/lirc restart
 ```
-After that, you can turn on IR Watch console app, when I press the key from my Dyson remote control, I can see the KEYs I just pressed from the console, amazing!
+After that, you can turn on IR Watch(irw) console app, when I press the key from my Dyson remote control, I can see the KEYs I just pressed from the console, amazing!
 ```bash
 irw
 ```
+Now i can use following a built-in tools called **irsend** to list out the Keys supported by fanremote, and also use it to send the IR signal, and it really turn on my fan, woohoo!
+```bash
+irsend LIST fanremote ""
+irsend SEND_ONCE fanremote KEY_POWER
+```
+
 
 
