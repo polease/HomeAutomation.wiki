@@ -32,7 +32,7 @@ First of all, with all the Pins on the board, how should I wire them up. The Sun
 ![ds18b20](https://www.sunfounder.com/media/wysiwyg/swatches/sensor_kit_v2_0_for_b_plus/lesson-26-ds18b20-temperature-sensor/ds18b202.png)
 
 #### 3.2 Driver installation
-Seems like there a protocol called One Wire protocol need to be enabled. There are several good article out there can help you, i follow this article.
+Seems like there a protocol called One Wire protocol need to be enabled. There are several good article out there can help you, i follow this article on [CircuitBasic](http://www.circuitbasics.com/raspberry-pi-ds18b20-temperature-sensor-tutorial/).
 
 ```command
 sudo nano /boot/config.txt 
