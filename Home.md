@@ -1,4 +1,6 @@
 # My First Home Automation Project
+Are you excited about DIY automating your home? At least I did. We will see how we combine a bunch of different sensor, smart devices to work together including Raspberry Pi, Smart Plug, Temperature Sensor, IR Receiver and IR LED.
+
 My Daughter is 16 month old, we live in California with nice weather, we don't like air condition too much. One of the challenge we have is how to maintain a comfort temperature for her room. One day I thought, why don't I do a little experiment to do home automation via my little Raspberry PI to turn on and off the fan and heater.
 
 > You may wondering why don't you use air condition, so this project just for my little experiment and we like fresh air :)
