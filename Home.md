@@ -231,4 +231,4 @@ In this project, it took me around 3 full days(50% time reading articles, 30% ti
 
 You can find all the integrated code in [room2.js](https://github.com/polease/HomeAutomation/blob/master/room2.js) file.And here is the final looks ( i might need to buy some cases and clean up the wiring mess, :))
 
-~[Room2](https://github.com/polease/HomeAutomation/blob/master/Room2.jpeg)
+![Room2](https://github.com/polease/HomeAutomation/blob/master/Room2.jpeg)
